@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": "plan",
+      "start": 0,
+      "end": 2
+    },
+    {
+      "id": "search",
+      "start": 2,
+      "end": 7,
+      "deps": [
+        "plan"
+      ]
+    },
+    {
+      "id": "cache",
+      "start": 2,
+      "end": 3,
+      "deps": [
+        "plan"
+      ]
+    },
+    {
+      "id": "answer",
+      "start": 7,
+      "end": 9,
+      "deps": [
+        "search",
+        "cache"
+      ]
+    }
+  ]
+}

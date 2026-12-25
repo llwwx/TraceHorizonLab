@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {
+      "id": "search",
+      "start": 0,
+      "end": 5
+    },
+    {
+      "id": "answer",
+      "start": 3,
+      "end": 6,
+      "deps": [
+        "search"
+      ]
+    }
+  ]
+}

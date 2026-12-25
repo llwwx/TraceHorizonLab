@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "tasks": 2,
+    "critical_seconds": 8.0,
+    "observed_seconds": 6.0,
+    "ordering_errors": 1
+  },
+  "details": {
+    "critical_path": [
+      "search",
+      "answer"
+    ],
+    "violations": [
+      {
+        "dependent": "answer",
+        "predecessor": "search"
+      }
+    ]
+  }
+}
