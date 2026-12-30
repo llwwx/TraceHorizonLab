@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="TraceHorizonLab · 动作依赖 DAG 关键路径和时间顺序冲突诊断" width="100%">
-
-**找出并行任务中仍有多少时间余量，识别并列关键分支。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="TraceHorizonLab · 哪项任务有四秒余量？" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/TraceHorizonLab/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**找出追踪记录中的关键依赖路径，核对执行顺序，计算并行任务不影响完工时间的可用余量。**
+
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 检索耗时 5 秒，缓存查询耗时 1 秒，两者从同一计划出发并汇入同一回答。按依赖关系计算，缓存查询仍可多用 4 秒而不延后回答。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python tracehorizonlab.py examples/slack.json --json
@@ -22,11 +22,20 @@ python tracehorizonlab.py examples/slack.json --json
 
 [输入](examples/slack.json) → [完整报告](examples/slack.report.json)，`PASS`，退出码 `0`。
 
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"tasks":4,"critical_seconds":9.0,"observed_seconds":9.0,"ordering_errors":0,"zero_slack_tasks":3}
 ```
+
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="规划、搜索和回答共占 9 秒。缓存查询在第 3 秒完成，推迟到第 7 秒也不会延长关键路径。" width="100%">
+
+> 优先优化余量为零的任务。图中的余量按依赖模型计算，未纳入工作线程或资源争用。
 
 ## 怎样阅读总时差
 
@@ -40,7 +49,9 @@ python tracehorizonlab.py examples/slack.json --json
 - 并行时长被重复累加。
 - 实测耗时小于依赖链下界。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · ordering_errors" width="100%">
+## 工作原理
+
+沿有向无环图寻找任务时长总和最大的依赖链。将这条关键路径的时长与实际跨度对照，并标出前置任务未完成就已开始的任务。
 
 ## 快速开始
 
@@ -58,11 +69,7 @@ tracehorizonlab examples/clean.json --json
 tracehorizonlab examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="TraceHorizonLab 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-沿有向无环图寻找任务时长总和最大的依赖链。将这条关键路径的时长与实际跨度对照，并标出前置任务未完成就已开始的任务。
+<img src="assets/demo.zh-CN.svg" alt="TraceHorizonLab 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -147,6 +154,8 @@ tracehorizonlab [-h] [--version] [--json] input
 [CRISP](https://github.com/uber-research/CRISP) 和 [Agency](https://github.com/agency-project/agency) 支持更广泛的执行轨迹分析。TraceHorizonLab 只需用 JSON 明确列出任务及其依赖组成的有向无环图，即可检查依赖顺序并估算总耗时下界。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

@@ -1,39 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>TraceHorizonLab · 子任务早于父任务结束。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">子任务早于父任务结束。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">ordering_errors</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tasks</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">4</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">critical_seconds</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">9.0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">ordering_errors</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tasks</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="198.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">critical_seconds</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">8.0</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="352.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">哪项任务有四秒余量？</title>
+<desc id="desc">规划、搜索和回答共占 9 秒。缓存查询在第 3 秒完成，推迟到第 7 秒也不会延长关键路径。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#191f37" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#eeeefb" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >用同一时间轴对照并行工作</text>
+<text x="1156.0" y="54.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >slack.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#464a60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M61.00 147.00 L61.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="61.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >0s</text>
+<path d="M180.00 147.00 L180.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="180.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >1s</text>
+<path d="M299.00 147.00 L299.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="299.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2s</text>
+<path d="M418.00 147.00 L418.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="418.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >3s</text>
+<path d="M537.00 147.00 L537.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="537.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >4s</text>
+<path d="M656.00 147.00 L656.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="656.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >5s</text>
+<path d="M775.00 147.00 L775.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="775.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >6s</text>
+<path d="M894.00 147.00 L894.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="894.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >7s</text>
+<path d="M1013.00 147.00 L1013.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1013.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >8s</text>
+<path d="M1132.00 147.00 L1132.00 334.00" fill="none" stroke="#464a60" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1132.0" y="126.0" fill="#bbbccc" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="570" text-anchor="middle" letter-spacing="0" xml:space="preserve" >9s</text>
+<rect x="63.00" y="168.00" width="234.00" height="56.00" rx="4" fill="#a5cbff" stroke="none" stroke-width="1" />
+<text x="180.0" y="203.8" fill="#191f37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >plan</text>
+<rect x="301.00" y="168.00" width="591.00" height="56.00" rx="4" fill="#a5cbff" stroke="none" stroke-width="1" />
+<text x="596.5" y="203.8" fill="#191f37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >search</text>
+<rect x="301.00" y="262.00" width="115.00" height="56.00" rx="4" fill="#f8b96d" stroke="none" stroke-width="1" />
+<text x="358.5" y="297.8" fill="#191f37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >cache</text>
+<rect x="896.00" y="168.00" width="234.00" height="56.00" rx="4" fill="#a5cbff" stroke="none" stroke-width="1" />
+<text x="1013.0" y="203.8" fill="#191f37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >answer</text>
+<path d="M281 225 V276 Q281 290 294 290 H300 M895 290 Q906 290 906 276 V226" fill="none" stroke="#f8b96d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="423.00" y="262.00" width="466.00" height="56.00" rx="5" fill="none" stroke="#f8b96d" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="656.0" y="298.0" fill="#f8b96d" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="620" text-anchor="middle" letter-spacing="0" xml:space="preserve" >4 秒余量</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#eeeefb" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#191f37" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >三项任务余量为零</text>
+<text x="1154.0" y="413.0" fill="#191f37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >critical_seconds  9</text>
 </svg>

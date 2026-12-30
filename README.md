@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="TraceHorizonLab · Find the dependency chain that limits trace latency." width="100%">
-
-**Find which parallel tasks have room to slip without extending the critical path.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="TraceHorizonLab · Which task can slip four seconds?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/TraceHorizonLab/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Find a trace’s critical dependency path, check task ordering and see how much each parallel task can slip before the finish moves.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 Search takes 5 seconds while a cache lookup takes 1. Both follow the same plan and feed the same answer. The cache task can take 4 seconds longer before it delays that answer in the dependency model.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python tracehorizonlab.py examples/slack.json --json
@@ -22,11 +22,20 @@ python tracehorizonlab.py examples/slack.json --json
 
 [Input](examples/slack.json) → [Full report](examples/slack.report.json) · `PASS` · exit `0`.
 
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"tasks":4,"critical_seconds":9.0,"observed_seconds":9.0,"ordering_errors":0,"zero_slack_tasks":3}
 ```
+
+</details>
+
+<img src="assets/concept.svg" alt="Plan, search and answer fill 9 seconds. The cache lookup ends at 3 seconds and can slip to 7 without extending the critical path." width="100%">
+
+> Optimize the zero-slack tasks first. These margins follow the dependency model and do not account for worker or resource contention.
 
 ## Reading total slack
 
@@ -40,7 +49,9 @@ In this trace `plan`, `search` and `answer` have zero slack. If two parallel bra
 - Parallel work is summed twice.
 - An observed trace beats its dependency bound.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · ordering_errors" width="100%">
+## How it works
+
+Elapsed time can hide serialized tool dependencies. Compute a DAG critical path (longest sum of task durations) and compare it with actual span and ordering.
 
 ## Quick start
 
@@ -58,11 +69,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 tracehorizonlab examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="TraceHorizonLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Elapsed time can hide serialized tool dependencies. Compute a DAG critical path (longest sum of task durations) and compare it with actual span and ordering.
+<img src="assets/demo.svg" alt="TraceHorizonLab terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -147,6 +154,8 @@ A duration-only critical path is a lower bound if scheduling and contention chan
 [CRISP](https://github.com/uber-research/CRISP) and [Agency](https://github.com/agency-project/agency) perform broader trace analysis. This tool only needs a small explicit JSON DAG and reports dependency-order violations as well as a duration lower bound.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
