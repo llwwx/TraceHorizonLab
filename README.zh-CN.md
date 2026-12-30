@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="TraceHorizonLab · 动作依赖 DAG 关键路径和时间顺序冲突诊断" width="100%">
 
-**动作依赖 DAG 关键路径和时间顺序冲突诊断**
+**找出并行任务中仍有多少时间余量，识别并列关键分支。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+检索耗时 5 秒，缓存查询耗时 1 秒，两者从同一计划出发并汇入同一回答。按依赖关系计算，缓存查询仍可多用 4 秒而不延后回答。
+
+```bash
+python tracehorizonlab.py examples/slack.json --json
+```
+
+[输入](examples/slack.json) → [完整报告](examples/slack.report.json)，`PASS`，退出码 `0`。
+
+报告中的 `summary`
+
+```json
+{"tasks":4,"critical_seconds":9.0,"observed_seconds":9.0,"ordering_errors":0,"zero_slack_tasks":3}
+```
+
+## 怎样阅读总时差
+
+设置 `task_slack: true` 后查看 `details.task_slack`。正向遍历从统一时间零点计算每项任务的最早完成时刻，反向遍历求该任务之后的最长剩余时长。关键路径总时长减去这两项之和即为总时差。相对误差在 `1e-12` 以内视为并列。
+
+示例中 `plan`、`search`、`answer` 的时差均为零。若两条并行分支耗时相同，二者都能标记为关键任务，`critical_path` 仍保留一条代表路径。该模型未计入实际调度延迟、有限并发和资源争用，记录中的依赖顺序问题仍需单独检查。
 
 ## 为什么用 TraceHorizonLab
 

@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="TraceHorizonLab · Find the dependency chain that limits trace latency." width="100%">
 
-**Find the dependency chain that limits trace latency.**
+**Find which parallel tasks have room to slip without extending the critical path.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Search takes 5 seconds while a cache lookup takes 1. Both follow the same plan and feed the same answer. The cache task can take 4 seconds longer before it delays that answer in the dependency model.
+
+```bash
+python tracehorizonlab.py examples/slack.json --json
+```
+
+[Input](examples/slack.json) → [Full report](examples/slack.report.json) · `PASS` · exit `0`.
+
+Reported `summary`
+
+```json
+{"tasks":4,"critical_seconds":9.0,"observed_seconds":9.0,"ordering_errors":0,"zero_slack_tasks":3}
+```
+
+## Reading total slack
+
+Set `task_slack: true` to add `details.task_slack`. A forward pass computes each earliest finish from a common time zero. A reverse pass computes the longest remaining duration after that task. Subtract their sum from the critical duration to obtain slack. Durations within a relative tolerance of `1e-12` are treated as tied.
+
+In this trace `plan`, `search` and `answer` have zero slack. If two parallel branches tie, both appear as critical even though `critical_path` shows just one representative chain. Actual scheduling delays, limited workers and resource contention are outside this model. Check ordering errors separately.
 
 ## Why TraceHorizonLab?
 

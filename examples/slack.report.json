@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "tasks": 4,
+    "critical_seconds": 9.0,
+    "observed_seconds": 9.0,
+    "ordering_errors": 0,
+    "zero_slack_tasks": 3
+  },
+  "details": {
+    "critical_path": [
+      "plan",
+      "search",
+      "answer"
+    ],
+    "violations": [],
+    "task_slack": [
+      {
+        "id": "answer",
+        "earliest_finish": 9.0,
+        "slack_seconds": 0.0
+      },
+      {
+        "id": "cache",
+        "earliest_finish": 3.0,
+        "slack_seconds": 4.0
+      },
+      {
+        "id": "plan",
+        "earliest_finish": 2.0,
+        "slack_seconds": 0.0
+      },
+      {
+        "id": "search",
+        "earliest_finish": 7.0,
+        "slack_seconds": 0.0
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Find the dependency chain that limits trace latency."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -51,7 +58,28 @@ PROJECT = "TraceHorizonLab"
 TAGLINE = "Find the dependency chain that limits trace latency."
 
 
+def _slack(tasks, finish, horizon):
+    """Reverse the topological pass to compute longest downstream duration."""
+    tail = dict.fromkeys(tasks, 0.0)
+    for key in reversed(finish):
+        start, end, deps = tasks[key]
+        suffix = (end - start) + tail[key]
+        for parent in deps:
+            tail[parent] = max(tail[parent], suffix)
+    result = []
+    for key in sorted(tasks):
+        through = finish[key] + tail[key]
+        slack = 0.0 if math.isclose(through, horizon, rel_tol=1e-12) else max(0, horizon - through)
+        result.append({"id": key, "earliest_finish": finish[key], "slack_seconds": slack})
+    return result
+
+
 def analyze(data, base_dir):
+    from graphlib import CycleError, TopologicalSorter
+
+    include_slack = data.get("task_slack", False)
+    if not isinstance(include_slack, bool):
+        raise ValueError("task_slack must be boolean")
     tasks = {}
     for x in rows(data, "tasks"):
         k = x["id"]
@@ -75,25 +103,34 @@ def analyze(data, base_dir):
     if any(d not in tasks for _, _, ds in tasks.values() for d in ds):
         raise ValueError("unknown dependency")
     done = {}
-    chains = {}
-    pending = set(tasks)
+    predecessor = {}
+    graph = TopologicalSorter({k: deps for k, (_, _, deps) in tasks.items()})
+    try:
+        graph.prepare()
+    except CycleError as exc:
+        raise ValueError("cycle in dependency graph") from exc
     violations = []
-    while pending:
-        eligible = sorted(k for k in pending if all(d in done for d in tasks[k][2]))
-        if not eligible:
-            raise ValueError("cycle in dependency graph")
-        for k in eligible:
+    while graph.is_active():
+        ready = sorted(graph.get_ready())
+        for k in ready:
             a, b, ds = tasks[k]
             prev = max(ds, key=lambda d: (done[d], d)) if ds else None
             done[k] = b - a + (done[prev] if prev is not None else 0)
-            chains[k] = (chains[prev] if prev is not None else []) + [k]
+            if not math.isfinite(done[k]):
+                raise ValueError("dependency duration exceeds float range")
+            predecessor[k] = prev
             for d in ds:
                 if tasks[d][1] > a:
                     violations.append({"dependent": k, "predecessor": d})
-            pending.remove(k)
+        graph.done(*ready)
     end = max(done, key=lambda k: (done[k], k))
     span = max(b for _, b, _ in tasks.values()) - min(a for a, _, _ in tasks.values())
-    return report(
+    path = []
+    cursor = end
+    while cursor is not None:
+        path.append(cursor)
+        cursor = predecessor[cursor]
+    result = report(
         not violations,
         {
             "tasks": len(tasks),
@@ -101,8 +138,13 @@ def analyze(data, base_dir):
             "observed_seconds": span,
             "ordering_errors": len(violations),
         },
-        {"critical_path": chains[end], "violations": violations},
+        {"critical_path": path[::-1], "violations": violations},
     )
+    if include_slack:
+        table = _slack(tasks, done, done[end])
+        result["details"]["task_slack"] = table
+        result["summary"]["zero_slack_tasks"] = sum(row["slack_seconds"] == 0 for row in table)
+    return result
 
 
 def main(argv=None):
@@ -116,12 +158,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
