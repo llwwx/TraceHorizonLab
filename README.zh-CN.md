@@ -62,7 +62,7 @@ tracehorizonlab examples/flagged.json
 
 ## 工作原理
 
-tasks 每项声明唯一 id、秒数 start 与 end 以及前置任务 deps。沿有向无环图计算关键路径并检查先后关系。
+沿有向无环图寻找任务时长总和最大的依赖链。将这条关键路径的时长与实际跨度对照，并标出前置任务未完成就已开始的任务。
 
 ## 集成示例
 
@@ -105,7 +105,7 @@ tracehorizonlab examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`tasks` 中每个任务都有唯一的 `id`，`start` 和 `end` 以秒为单位。`deps` 列出直接前置任务的 ID。用记录的开始与结束时间检查先后关系，再比较实际跨度与关键路径时长。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -141,6 +141,10 @@ tracehorizonlab [-h] [--version] [--json] input
 ## 适用范围与限制
 
 时长下界不包含资源争用和调度变化。
+
+## 相关项目
+
+[CRISP](https://github.com/uber-research/CRISP) 和 [Agency](https://github.com/agency-project/agency) 支持更广泛的执行轨迹分析。TraceHorizonLab 只需用 JSON 明确列出任务及其依赖组成的有向无环图，即可检查依赖顺序并估算总耗时下界。
 
 ## 开发验证
 
